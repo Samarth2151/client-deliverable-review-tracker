@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f8fafc" />
+    <title>Client Deliverable Review Tracker</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="page-header">
+        <div class="header-intro">
+          <div class="brand-mark" aria-hidden="true">DR</div>
+          <div class="header-copy">
+            <p class="eyebrow">DELIVERABLE OPERATIONS</p>
+            <h1>Client Deliverable Review Tracker</h1>
+            <p class="page-subtitle">A shared workspace for submitting, reviewing, and tracking client work.</p>
+          </div>
+        </div>
+
+        <section class="summary-grid" aria-label="Submission status summary" aria-live="polite" aria-atomic="true">
+          <div class="summary-card summary-card--total">
+            <span class="summary-label">Total</span>
+            <strong class="summary-value" id="countTotal">0</strong>
+          </div>
+          <div class="summary-card summary-card--pending">
+            <span class="summary-label">Pending</span>
+            <strong class="summary-value" id="countPending">0</strong>
+          </div>
+          <div class="summary-card summary-card--approved">
+            <span class="summary-label">Approved</span>
+            <strong class="summary-value" id="countApproved">0</strong>
+          </div>
+          <div class="summary-card summary-card--changes">
+            <span class="summary-label">Changes Requested</span>
+            <strong class="summary-value" id="countChangesRequested">0</strong>
+          </div>
+        </section>
+
+        <div class="header-filter-row">
+          <span class="filter-heading">Filter queue</span>
+          <div class="filter-list" id="submissionFilters" role="group" aria-label="Filter submissions">
+            <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+            <button class="filter-button" type="button" data-filter="Pending" aria-pressed="false">Pending</button>
+            <button class="filter-button" type="button" data-filter="Approved" aria-pressed="false">Approved</button>
+            <button class="filter-button" type="button" data-filter="Changes Requested" aria-pressed="false">Changes Requested</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="workspace-grid">
+        <section class="panel developer-panel" aria-labelledby="developerHeading">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">DEVELOPER WORKFLOW</p>
+              <h2 id="developerHeading">Submit a deliverable</h2>
+            </div>
+            <span class="panel-step" aria-hidden="true">01</span>
+          </div>
+          <p class="panel-description">Share the repository and a short overview. Your submission will enter the queue as Pending.</p>
+
+          <form id="submissionForm" class="submission-form">
+            <div class="form-field">
+              <label for="projectTitle">Project Title <span class="required-mark">Required</span></label>
+              <input id="projectTitle" name="project_title" type="text" autocomplete="off" required />
+            </div>
+
+            <div class="form-field">
+              <label for="githubUrl">GitHub Repository URL <span class="required-mark">Required</span></label>
+              <input
+                id="githubUrl"
+                name="github_url"
+                type="text"
+                inputmode="url"
+                autocomplete="url"
+                placeholder="https://github.com/owner/repo"
+                spellcheck="false"
+                required
+              />
+              <p class="field-hint">Use a public or shared repository link in owner/repo format.</p>
+            </div>
+
+            <div class="form-field">
+              <label for="summary">Short Summary <span class="required-mark">Required</span></label>
+              <textarea id="summary" name="summary" rows="5" required></textarea>
+              <p class="field-hint">Describe what is ready for review and call out anything the reviewer should know.</p>
+            </div>
+
+            <div id="submissionMessage" class="alert" role="status" aria-live="polite" hidden></div>
+
+            <button id="submitDeliverable" class="button button--primary button--wide" type="submit">
+              <span>Submit for Review</span>
+              <span class="button-arrow" aria-hidden="true">→</span>
+            </button>
+          </form>
+
+          <div class="submission-note">
+            <span class="note-icon" aria-hidden="true">i</span>
+            <p>New submissions appear in the reviewer queue immediately.</p>
+          </div>
+        </section>
+
+        <section class="panel queue-panel" aria-labelledby="queueHeading">
+          <div class="queue-heading-row">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">REVIEWER WORKFLOW</p>
+                <h2 id="queueHeading">Reviewer &amp; Deliverable Queue</h2>
+              </div>
+              <span class="panel-step" aria-hidden="true">02</span>
+            </div>
+            <p class="queue-count" id="queueCount">Loading submissions…</p>
+          </div>
+
+          <div id="queueMessage" class="alert alert--error" role="alert" hidden></div>
+          <div id="submissionList" class="submission-list" aria-live="polite" aria-busy="true">
+            <div class="loading-state" role="status">
+              <span class="loading-indicator" aria-hidden="true"></span>
+              <span>Loading submissions…</span>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="page-footer">
+        <span>Client Deliverable Review Tracker</span>
+        <span>Developer submissions · Reviewer decisions</span>
+      </footer>
+    </div>
+  </body>
+</html>
